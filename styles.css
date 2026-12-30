@@ -1,0 +1,263 @@
+/* Valley View Alpacas. Sister site to weddingsinkent.uk: shares Jost, the arched
+   photo frames, pill buttons and swaying meadow footer. Its own palette is pine,
+   grass and the yellow sun from the farm's old logo, plus the colours of the fleeces. */
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --pine:#1C3325;--pine-deep:#13241A;--grass:#567338;--grass-light:#A9BF86;
+  --sun:#F2B733;--sun-deep:#DFA11A;--sky:#DDE9EC;--day:#F6F8F3;--white:#fff;
+  --ink:#1B241D;--ink-soft:#4C584E;--line:#CFD8C9;
+  --serif:"Young Serif",Georgia,serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--day);color:var(--ink);font:400 18px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 .55em;color:var(--pine);text-wrap:balance}
+h1{font-size:clamp(2.9rem,5.4vw,5.2rem);line-height:1}
+h2{font-size:clamp(2.1rem,3.9vw,3.3rem)}
+h3{font-size:1.4rem}
+p{margin:0 0 1.1em;max-width:62ch}
+a{color:var(--pine);text-underline-offset:.18em}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sun-deep);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+.section{padding:clamp(72px,9vw,124px) 0}
+.head{margin-bottom:clamp(32px,4vw,52px)}
+.head p{font-size:1.15rem;color:var(--ink-soft);margin:0}
+.small{font-size:.95rem;color:var(--ink-soft)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:8px 12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.btn{display:inline-block;background:var(--sun);color:var(--pine-deep);font:600 1rem/1 var(--sans);padding:17px 28px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--sun-deep)}
+.btn-sm{padding:12px 20px;font-size:.95rem}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--pine)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1360px}
+.brand{text-decoration:none;line-height:1}
+.brand-name{display:block;font:400 1.4rem/1 var(--serif);color:#fff}
+.brand-sub{display:block;margin-top:6px;font-size:.9rem;line-height:1;color:var(--grass-light)}
+#nav{display:flex;align-items:center;gap:28px}
+#nav a:not(.btn){color:#fff;text-decoration:none;font-weight:500;font-size:1rem}
+#nav a:not(.btn):hover{color:var(--sun)}
+.nav-toggle{display:none;background:none;border:1px solid var(--grass-light);border-radius:999px;padding:9px 18px;font:500 1rem/1 var(--sans);color:#fff}
+
+/* Hero: the photo's dark trees run into the pine, and the brown alpaca peeps up under the copy */
+.hero{position:relative;background:var(--pine-deep);color:#fff;height:min(calc(100svh - 72px),58vw);min-height:560px;overflow:hidden}
+.hero-photo{position:absolute;left:0;top:0;height:100%;aspect-ratio:1936/1296;
+  -webkit-mask:linear-gradient(90deg,#000 84%,transparent 99%);mask:linear-gradient(90deg,#000 84%,transparent 99%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-copy{position:absolute;right:max(28px,calc((100vw - 1360px)/2 + 28px));top:9%;width:min(34vw,470px)}
+.hero h1{color:#fff;margin-bottom:.32em}
+.hero-copy p{font-size:1.15rem;line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.link-light{color:#fff;font-weight:500}
+.link-light:hover{color:var(--sun)}
+
+/* Fleece colours */
+.colours{padding-bottom:0}
+.fleeces{display:flex;height:clamp(420px,46vw,640px)}
+.fleece{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;overflow:hidden;background:var(--c);color:var(--t);cursor:pointer;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+.fleece img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .4s}
+.fleece span{position:absolute;left:0;bottom:0;padding:14px 22px;font:400 clamp(1.1rem,1.7vw,1.6rem)/1 var(--serif);background:var(--c);border-radius:0 18px 0 0}
+.fleece[aria-expanded=true]{flex-grow:5.5}
+.fleece[aria-expanded=true] img{opacity:1}
+.fleece:focus-visible{outline-offset:-6px}
+
+/* Splits */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,88px);align-items:center}
+.arch{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 28px 28px/40% 40% 28px 28px}
+.soft{width:100%;height:auto;border-radius:28px}
+
+/* What we sell */
+.kinds{margin:32px 0 0}
+.kinds div{display:grid;grid-template-columns:11.5rem 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.kinds dt{font:400 1.2rem/1.35 var(--serif);color:var(--pine)}
+.kinds dd{margin:0;color:var(--ink-soft)}
+.stock-h{font-size:1.9rem;margin:clamp(64px,8vw,104px) 0 28px}
+.stock{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.animal img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:28px;margin-bottom:20px}
+.animal h4{font-size:1.6rem;margin:0 0 4px}
+.animal p{margin:0;color:var(--ink-soft)}
+.animal .price{font-weight:600;font-size:1.25rem;color:var(--ink);margin:6px 0 16px}
+.animal .sold{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--pine);color:#fff;font-weight:500}
+.is-sold img{filter:saturate(.35);opacity:.75}
+.after-stock{margin:36px 0 0}
+
+.wide{margin:0}
+.wide img{width:100%;height:clamp(320px,52vw,760px);object-fit:cover;object-position:50% 20%}
+
+/* New owners */
+.steps{list-style:none;counter-reset:s;margin:0 0 clamp(72px,9vw,112px);padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 0}
+.steps li{counter-increment:s;border-top:3px solid var(--grass);padding:18px 32px 0 0}
+.steps li::before{content:counter(s);font:400 2.4rem/1 var(--serif);color:var(--line);display:block;margin-bottom:14px;transition:color .5s}
+.steps li.passed::before{color:var(--grass)}
+.steps h3{font-size:1.3rem}
+.steps p{margin:0;color:var(--ink-soft)}
+.split--faq{grid-template-columns:.8fr 1.2fr}
+.faq h3{font-size:1.9rem}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 40px 18px 0;font-weight:500;font-size:1.12rem;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--grass);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{color:var(--ink-soft);padding-bottom:6px}
+
+/* Story */
+.story{background:var(--sky)}
+.story .split{grid-template-columns:1fr 1fr}
+.film button{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:28px;overflow:hidden}
+.film img{width:100%;height:auto}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:28px}
+.film p{margin:16px 0 0}
+.play{position:absolute;left:24px;bottom:24px;width:76px;height:76px;border-radius:50%;background:var(--sun);transition:background .2s}
+.play::after{content:"";position:absolute;left:30px;top:23px;border-left:24px solid var(--pine-deep);border-block:15px solid transparent}
+.film button:hover .play{background:var(--sun-deep)}
+
+/* Diary */
+.diary{padding-bottom:0}
+.reel{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(28px,calc((100vw - 1200px)/2 + 28px));padding:4px max(28px,calc((100vw - 1200px)/2 + 28px)) 24px}
+.reel figure{flex:0 0 300px;margin:0;scroll-snap-align:start}
+.reel img{width:100%;height:360px;object-fit:cover;border-radius:28px}
+.reel figcaption{padding-top:16px}
+.reel q{display:block;font:400 1.12rem/1.4 var(--serif);color:var(--pine)}
+.reel time{display:block;margin-top:8px;font-size:.95rem;color:var(--ink-soft)}
+.follow{margin-top:12px}
+
+/* Bedding */
+table{width:100%;border-collapse:collapse;margin:0 0 20px}
+th,td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+th span{font-weight:400;color:var(--ink-soft);margin-left:8px}
+td{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Link to the wedding site, in its plum */
+.sister{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:#4A2C5E;color:#fff;text-decoration:none}
+.sister img{width:100%;height:100%;min-height:300px;max-height:400px;object-fit:cover}
+.sister-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(28px,4vw,56px);font-size:1.1rem}
+.sister strong{font:400 clamp(1.8rem,3vw,2.5rem)/1.1 var(--serif)}
+.sister-link{font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.sister:hover .sister-link{text-decoration-thickness:3px}
+
+/* Visit */
+.split--form{align-items:start}
+.contact-list{list-style:none;margin:32px 0 0;padding:0}
+.contact-list li{padding:14px 0;border-top:1px solid var(--line)}
+.contact-list span{display:block;font-size:.95rem;color:var(--ink-soft)}
+.contact-list a{font-weight:500;font-size:1.15rem}
+.enquiry{background:#fff;border-radius:28px;padding:clamp(24px,3.4vw,44px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font:400 1.05rem/1.4 var(--sans);color:var(--ink);background:var(--day);border:1px solid #8B998B;border-radius:12px;padding:12px 14px}
+textarea{resize:vertical}
+.enquiry .small{margin:14px 0 0}
+
+/* Footer */
+.site-footer{overflow:hidden}
+.meadow{display:block;width:100%;height:clamp(110px,12vw,180px);margin-bottom:-2px}
+.m-stem{fill:none;stroke:var(--grass);stroke-width:1.5}
+.m-back .m-blade{fill:var(--grass-light)}
+.m-mid .m-blade{fill:var(--grass)}
+.m-front .m-blade,.m-ground{fill:var(--pine)}
+.m-front .m-stem{stroke:var(--pine)}
+.m-buttercup{fill:var(--sun)}
+.m-thistle{fill:#8C6BA8}
+.m-back,.m-mid,.m-front{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
+.m-mid{animation-duration:7s;animation-delay:-2s}
+.m-front{animation-duration:5.5s;animation-delay:-1s}
+@keyframes sway{from{transform:skewX(-1.5deg)}to{transform:skewX(2.5deg)}}
+.footer-body{background:var(--pine);color:#DCE5D8;padding:48px 0 24px}
+.footer-body p{margin:0}
+.footer-body a{color:#fff;text-decoration:none}
+.footer-body a:hover{text-decoration:underline}
+.wrap.foot-top{padding-bottom:36px}
+.wrap.foot-links{padding-top:14px;padding-bottom:14px}
+.wrap.fine{padding-top:20px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 48px}
+.foot-brand .brand-name{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:14px}
+.foot-talk{display:flex;flex-direction:column;align-items:flex-end}
+.foot-phone{font:500 clamp(1.8rem,2.8vw,2.3rem)/1.2 var(--sans)}
+.foot-talk a:last-child{padding:8px 0;margin-bottom:-8px}
+.foot-links,.fine{display:flex;justify-content:space-between;align-items:center;gap:8px 32px}
+.foot-links ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.foot-links a{display:inline-block;padding:9px 0;font-weight:500}
+.foot-links{position:relative}
+.foot-links::after{content:"";position:absolute;inset:0 28px;border:solid #35503F;border-width:1px 0;pointer-events:none}
+.fine{font-size:.95rem}
+
+/* Movement */
+.live{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wide{position:relative}
+.pause{font:500 .95rem/1 var(--sans);color:#fff;background:rgba(19,36,26,.72);border:1px solid var(--grass-light);border-radius:999px;padding:10px 16px;cursor:pointer}
+.pause:hover{background:var(--pine)}
+.pause[hidden]{display:none}
+.hero .pause{position:absolute;right:28px;bottom:24px}
+.fleece img{transform:scale(1.08);transition:opacity .4s,transform 5s ease-out}
+.fleece[aria-expanded=true] img{transform:none}
+
+/* Walking alpacas: legs swing from the hip, the body bobs. --walk pauses them. */
+#alpaca path{fill:currentColor}
+.a-leg{transform-box:fill-box;transform-origin:50% 0;animation:stride .9s ease-in-out infinite alternate;animation-play-state:var(--walk,running)}
+.a-leg.a-b{animation-delay:-.9s}
+.a-leg.a-far{filter:brightness(.75)}
+.a-leg.a-far:not(.a-b){animation-delay:-.45s}
+.a-leg.a-far.a-b{animation-delay:-1.35s}
+.a-bob{animation:bob .45s ease-in-out infinite alternate;animation-play-state:var(--walk,running)}
+@keyframes stride{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.track{height:104px;margin-bottom:-2px}
+.walker{display:block;width:100px;height:106px;color:#8A4522;--walk:paused}
+.herd{animation:roam 60s linear -14s infinite}
+@keyframes roam{from{transform:translateX(-480px)}to{transform:translateX(1480px)}}
+.w2 use{animation:trot .32s ease-in-out infinite alternate}
+@keyframes trot{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.still{--walk:paused}
+.still *{animation-play-state:paused!important}
+
+@media (max-width:1000px){
+  .track{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .kinds div{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  #nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--pine);flex-direction:column;align-items:stretch;gap:0;padding:4px 28px 28px}
+  #nav.open{display:flex}
+  #nav a:not(.btn){padding:14px 0;border-bottom:1px solid #35503F;font-size:1.15rem}
+  #nav .btn{margin-top:20px;text-align:center;padding:16px}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .hero-photo{position:relative;height:auto;width:100%;aspect-ratio:1.18;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+  .hero-photo img{object-position:60% 50%}
+  .hero .pause{top:12px;right:12px;bottom:auto}
+  .hero-copy{position:static;width:auto;padding:4px 28px 52px}
+  .split,.split--faq,.story .split{grid-template-columns:1fr}
+  .arch{max-width:460px;margin:0 auto}
+  .sister{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .foot-top{flex-direction:column;align-items:flex-start}
+  .foot-talk{align-items:flex-start}
+  .foot-links{flex-direction:column;align-items:flex-start;gap:0}
+  .foot-links::after{inset:0 20px}
+  .wrap{padding:0 20px}
+  .bar{padding:0 20px}
+  .hero-copy{padding:4px 20px 48px}
+  .fleeces{flex-direction:column;height:640px}
+  .fleece span{padding:14px 20px}
+  .fleece[aria-expanded=true]{flex-grow:6}
+  .stock{grid-template-columns:1fr;gap:44px}
+  .row{grid-template-columns:1fr;gap:0}
+  .reel{gap:18px;padding-inline:20px;scroll-padding-left:20px}
+  .reel figure{flex-basis:76vw}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .herd{transform:translateX(420px)}
+}
