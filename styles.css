@@ -191,7 +191,10 @@ textarea{resize:vertical}
 /* Movement */
 .live{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wide{position:relative}
-.pause{font:500 .95rem/1 var(--sans);color:#fff;background:rgba(19,36,26,.72);border:1px solid var(--grass-light);border-radius:999px;padding:10px 16px;cursor:pointer}
+.pause{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff;background:rgba(19,36,26,.72);border:1px solid var(--grass-light);border-radius:50%;cursor:pointer}
+.pause svg{display:block}
+.pause .i-play,.still .pause .i-pause{display:none}
+.still .pause .i-play{display:inline}
 .pause:hover{background:var(--pine)}
 .pause[hidden]{display:none}
 .hero .pause{position:absolute;right:28px;bottom:24px}

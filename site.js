@@ -54,7 +54,7 @@ pauseBtns.forEach(b => {
   b.hidden = calm;
   b.addEventListener("click", () => {
     const still = root.classList.toggle("still");
-    pauseBtns.forEach(x => { x.textContent = still ? "Play movement" : "Pause movement"; });
+    pauseBtns.forEach(x => { x.setAttribute("aria-label", still ? "Play movement" : "Pause movement"); });
     dispatchEvent(new Event("motionchange"));
   });
 });
